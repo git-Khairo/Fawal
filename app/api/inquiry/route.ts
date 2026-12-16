@@ -66,7 +66,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: "delivery" }, { status: 503 });
   }
 
-  // Units are localised so the owner reads "طن", not "ton".
+  // Units are localised so the owner reads "عبوة", not "package".
   const t = await getDictionary(data.locale);
   const result = await sendToAdmin(buildInquiryMessage({ ...data, lines }, ref, t.units));
 

@@ -1,3 +1,4 @@
+import { productGalleries } from "./product-gallery";
 import {
   categorySchema,
   familySchema,
@@ -5,6 +6,7 @@ import {
   type Category,
   type Family,
   type Product,
+  type ProductInput,
 } from "./schema";
 
 /**
@@ -38,8 +40,8 @@ const familyData: Family[] = [
     id: "construction",
     name: { ar: "حلول الإنشاءات والبناء", en: "Construction and building" },
     blurb: {
-      ar: "أسلاك التربيط واللحام والأنابيب والشبك الممدد لمواقع البناء.",
-      en: "Tying and welding wire, pipe and expanded metal for building sites.",
+      ar: "أسلاك التربيط والأنابيب والشبك الممدد لمواقع البناء.",
+      en: "Tying wire, pipe and expanded metal for building sites.",
     },
     image: "cat-steel-bar",
   },
@@ -50,10 +52,9 @@ const categoryData: Category[] = [
     slug: "metal-wire",
     name: { ar: "أسلاك معدنية", en: "Metal wire" },
     blurb: {
-      ar: "أسلاك مسحوبة للتربيط واللحام والتغليف، بأقطار مختلفة.",
-      en: "Drawn wire for tying, welding and coating, in a range of diameters.",
+      ar: "أسلاك مسحوبة للتربيط والتغليف، بأقطار مختلفة.",
+      en: "Drawn wire for tying and coating, in a range of diameters.",
     },
-    image: "cat-metal-wire",
   },
   {
     slug: "barbed-wire",
@@ -62,7 +63,6 @@ const categoryData: Category[] = [
       ar: "أسلاك شائكة لحماية المحيط وتحديد الملكيات والمنشآت.",
       en: "Barbed wire for perimeter security, boundaries and facilities.",
     },
-    image: "cat-barbed-wire",
   },
   {
     slug: "binding-wire",
@@ -71,7 +71,6 @@ const categoryData: Category[] = [
       ar: "أسلاك تجليد حلزونية وحلقية ومزدوجة لصناعة الدفاتر.",
       en: "Spiral, single loop and double loop binding wire for notebook production.",
     },
-    image: "cat-binding-wire",
   },
   {
     slug: "fencing-mesh",
@@ -80,7 +79,6 @@ const categoryData: Category[] = [
       ar: "شبك حدائق وملاعب وشبك مربع للحماية بارتفاعات مختلفة.",
       en: "Garden, sports ground and square protective mesh in a range of heights.",
     },
-    image: "cat-fencing-mesh",
   },
   {
     slug: "steel-bar",
@@ -89,7 +87,6 @@ const categoryData: Category[] = [
       ar: "قضبان معدنية وأنابيب للهياكل والقوائم وأعمال التسييج.",
       en: "Metal bar and pipe for frames, posts and fencing work.",
     },
-    image: "cat-steel-bar",
   },
   {
     slug: "expanded-metal",
@@ -98,11 +95,10 @@ const categoryData: Category[] = [
       ar: "شبك ممدد بفتحات معينية، يُعرف محلياً بالبقلاوة.",
       en: "Expanded metal with diamond apertures, known locally as baklava mesh.",
     },
-    image: "cat-expanded-metal",
   },
 ];
 
-const productData: Product[] = [
+const productData: ProductInput[] = [
   // --- أسلاك معدنية / Metal wire -------------------------------------------
   {
     slug: "tying-wire",
@@ -125,30 +121,8 @@ const productData: Product[] = [
       { ar: "أعمال البناء العامة", en: "General site fixing" },
       { ar: "التغليف والتحزيم", en: "Bundling and packing" },
     ],
-    units: ["ton", "kg", "roll"],
-    image: "tying-wire",
-  },
-  {
-    slug: "welding-wire",
-    name: { ar: "أسلاك لحام", en: "Welding wire" },
-    summary: {
-      ar: "سلك لحام للاستخدامات الإنشائية وأعمال التصنيع المعدني.",
-      en: "Welding wire for structural work and metal fabrication.",
-    },
-    category: "metal-wire",
-    families: ["construction"],
-    specFields: ["wireDiameter", "tensileGrade", "spoolCount"],
-    variants: [
-      { ar: "مصمت", en: "Solid" },
-      { ar: "محشو", en: "Flux cored" },
-    ],
-    applications: [
-      { ar: "اللحام الإنشائي", en: "Structural welding" },
-      { ar: "تصنيع الهياكل المعدنية", en: "Metal fabrication" },
-      { ar: "صيانة المعدات وإصلاحها", en: "Equipment repair" },
-    ],
-    units: ["kg", "roll", "piece"],
-    image: "welding-wire",
+    units: ["kg", "meter"],
+    gallery: productGalleries["tying-wire"],
   },
   {
     slug: "coated-wire",
@@ -169,8 +143,8 @@ const productData: Product[] = [
       { ar: "التشكيل اليدوي", en: "Hand forming" },
       { ar: "الأعمال المكتبية", en: "Stationery use" },
     ],
-    units: ["kg", "roll"],
-    image: "coated-wire",
+    units: ["kg"],
+    gallery: productGalleries["coated-wire"],
   },
 
   // --- أسلاك شائكة / Barbed wire --------------------------------------------
@@ -193,8 +167,8 @@ const productData: Product[] = [
       { ar: "تحديد الملكيات الزراعية", en: "Agricultural boundaries" },
       { ar: "حماية المنشآت", en: "Facility protection" },
     ],
-    units: ["roll", "kg", "ton"],
-    image: "barbed-wire",
+    units: ["kg", "meter"],
+    gallery: productGalleries["barbed-wire"],
   },
 
   // --- أسلاك دفاتر / Bookbinding wire ---------------------------------------
@@ -216,8 +190,8 @@ const productData: Product[] = [
       { ar: "تجليد الدفاتر", en: "Notebook binding" },
       { ar: "التقاويم والكتالوجات", en: "Calendars and catalogues" },
     ],
-    units: ["kg", "roll", "piece"],
-    image: "spiral-wire",
+    units: ["kg"],
+    gallery: productGalleries["spiral-wire"],
   },
   {
     slug: "loop-wire",
@@ -236,8 +210,8 @@ const productData: Product[] = [
       { ar: "تجليد الملفات", en: "File binding" },
       { ar: "الدفاتر المدرسية", en: "School notebooks" },
     ],
-    units: ["kg", "roll", "piece"],
-    image: "loop-wire",
+    units: ["package"],
+    gallery: productGalleries["loop-wire"],
   },
   {
     slug: "double-loop-wire",
@@ -257,8 +231,8 @@ const productData: Product[] = [
       { ar: "تجليد يفتح مستوياً تماماً", en: "Lay-flat binding" },
       { ar: "الأجندات والدفاتر", en: "Diaries and notebooks" },
     ],
-    units: ["kg", "roll", "piece"],
-    image: "double-loop-wire",
+    units: ["kg", "meter"],
+    gallery: productGalleries["double-loop-wire"],
   },
 
   // --- شبك التسييج / Fencing mesh -------------------------------------------
@@ -281,8 +255,8 @@ const productData: Product[] = [
       { ar: "الملاعب الرياضية", en: "Sports grounds" },
       { ar: "المساحات المفتوحة", en: "Open ground" },
     ],
-    units: ["sqmeter", "roll", "meter"],
-    image: "garden-mesh",
+    units: ["kg", "meter"],
+    gallery: productGalleries["garden-mesh"],
   },
   {
     slug: "square-mesh",
@@ -303,8 +277,8 @@ const productData: Product[] = [
       { ar: "الأسوار والحواجز", en: "Walls and barriers" },
       { ar: "الأقفاص والحظائر", en: "Cages and enclosures" },
     ],
-    units: ["sqmeter", "roll", "meter"],
-    image: "square-mesh",
+    units: ["kg"],
+    gallery: productGalleries["square-mesh"],
   },
 
   // --- قضبان حديدية / Steel bar and pipe -------------------------------------
@@ -326,8 +300,8 @@ const productData: Product[] = [
       { ar: "قوائم التسييج", en: "Fence posts" },
       { ar: "الهياكل والإطارات", en: "Frames and structures" },
     ],
-    units: ["ton", "piece", "meter"],
-    image: "metal-bar",
+    units: ["kg", "meter"],
+    gallery: productGalleries["metal-bar"],
   },
   {
     slug: "metal-pipe",
@@ -349,8 +323,8 @@ const productData: Product[] = [
       { ar: "الهياكل الإنشائية", en: "Structural frames" },
       { ar: "أعمال التسييج", en: "Fencing work" },
     ],
-    units: ["ton", "piece", "meter"],
-    image: "metal-pipe",
+    units: ["kg", "meter"],
+    gallery: productGalleries["metal-pipe"],
   },
 
   // --- شبك ممدد / Expanded metal ---------------------------------------------
@@ -373,8 +347,8 @@ const productData: Product[] = [
       { ar: "الواجهات والديكور", en: "Facades and cladding" },
       { ar: "الأدراج والممرات", en: "Stair treads and walkways" },
     ],
-    units: ["sqmeter", "piece", "ton"],
-    image: "expanded-metal",
+    units: ["kg"],
+    gallery: productGalleries["expanded-metal"],
   },
 ];
 

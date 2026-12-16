@@ -24,7 +24,7 @@ export const FAMILIES = ["stationery", "fencing", "construction"] as const;
 export type FamilyId = (typeof FAMILIES)[number];
 
 /** Units a buyer can request a quantity in. */
-export const UNITS = ["ton", "kg", "roll", "meter", "sqmeter", "piece"] as const;
+export const UNITS = ["kg", "meter", "package"] as const;
 export type UnitId = (typeof UNITS)[number];
 
 /**
@@ -49,7 +49,6 @@ export const categorySchema = z.object({
   slug: z.string().min(1),
   name: localizedSchema,
   blurb: localizedSchema,
-  image: z.string().min(1),
 });
 export type Category = z.infer<typeof categorySchema>;
 
@@ -60,6 +59,19 @@ export const familySchema = z.object({
   image: z.string().min(1),
 });
 export type Family = z.infer<typeof familySchema>;
+
+/**
+ * One gallery slide. `asset` is a file name in public/products without its
+ * extension; a slide whose file has not been supplied yet is simply skipped.
+ * `generated` marks AI illustrations, which carry a disclaimer on the page.
+ */
+export const productImageSchema = z.object({
+  asset: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+  alt: localizedSchema,
+  caption: localizedSchema,
+  generated: z.boolean(),
+});
+export type ProductGalleryImage = z.infer<typeof productImageSchema>;
 
 export const productSchema = z.object({
   slug: z.string().min(1),
@@ -79,6 +91,15 @@ export const productSchema = z.object({
   applications: z.array(localizedSchema).default([]),
   /** Units this product is normally ordered in, most common first. */
   units: z.array(z.enum(UNITS)).min(1),
-  image: z.string().min(1),
-});
-export type Product = z.infer<typeof productSchema>;
+  /** Ordered slides. The first one is also the cover in the grid and inquiry list. */
+  gallery: z
+    .array(productImageSchema)
+    .min(1)
+    .refine((slides) => new Set(slides.map((s) => s.asset)).size === slides.length, {
+      message: "duplicate gallery image",
+    }),
+})
+  // The cover is derived rather than stored, so it cannot drift from the gallery.
+  .transform((product) => ({ ...product, image: product.gallery[0].asset }));
+export type ProductInput = z.input<typeof productSchema>;
+export type Product = z.output<typeof productSchema>;

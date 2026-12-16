@@ -6,6 +6,7 @@ import { isLocale, LOCALES } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionary";
 import { products, getProduct, getCategory, productsInCategory } from "@/content/catalog";
 import { resolveProductImage } from "@/lib/product-images";
+import { ProductGallery } from "@/components/catalog/product-gallery";
 import { ProductImage } from "@/components/catalog/product-image";
 import { QuantityPicker } from "@/components/inquiry/quantity-picker";
 
@@ -43,23 +44,31 @@ export default async function ProductPage({
 
   return (
     <div className="mx-auto max-w-[1400px] px-5 py-10 lg:px-8 lg:py-16">
-      <Link
-        href={`/${locale}/products?category=${category.slug}`}
-        className="inline-flex items-center gap-2 text-xs text-ink-3 transition-colors duration-200 hover:text-ink"
-      >
-        <Back size={13} weight="bold" aria-hidden="true" />
-        {category.name[locale]}
-      </Link>
+      {/* Back to the full, unfiltered list. The category stays visible as plain
+          text so the buyer still sees which line this product belongs to. */}
+      <div className="flex items-center gap-2 text-xs text-ink-3">
+        <Link
+          href={`/${locale}/products`}
+          className="inline-flex items-center gap-2 transition-colors duration-200 hover:text-ink"
+        >
+          <Back size={13} weight="bold" aria-hidden="true" />
+          {t.nav.products}
+        </Link>
+        <span aria-hidden="true">/</span>
+        <span>{category.name[locale]}</span>
+      </div>
 
       <div className="mt-8 grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-        <ProductImage
-          src={resolveProductImage(product.image)}
-          alt=""
-          label={product.name[locale]}
+        <ProductGallery
+          key={product.slug}
+          name={product.name[locale]}
+          locale={locale}
+          labels={t.product.gallery}
           pendingLabel={t.common.imagePending}
-          sizes="(min-width: 1024px) 52vw, 100vw"
-          priority
-          className="aspect-[4/3] w-full rounded-[--radius-plate] border border-hairline"
+          images={product.gallery.flatMap((image) => {
+            const src = resolveProductImage(image.asset);
+            return src ? [{ src, alt: image.alt[locale], caption: image.caption[locale], generated: image.generated }] : [];
+          })}
         />
 
         <div>

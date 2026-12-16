@@ -9,7 +9,8 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test:message": "tsx scripts/check-inquiry-message.mts",
-    "manifest": "tsx scripts/generate-image-manifest.mts"
+    "manifest": "tsx scripts/generate-image-manifest.mts",
+    "cutouts": "tsx scripts/make-cutouts.mts"
   },
   "dependencies": {
     "@phosphor-icons/react": "2.1.10",

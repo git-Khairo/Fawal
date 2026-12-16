@@ -22,23 +22,16 @@
     "addToInquiry": "Add to inquiry list",
     "inInquiry": "In your list",
     "remove": "Remove",
-    "viewAll": "Show all",
     "viewProduct": "Product details",
     "quantity": "Quantity",
     "unit": "Unit",
-    "back": "Back",
     "loading": "Loading",
     "imagePending": "Product photograph pending",
     "viewLine": "View products",
     "viewProduct2": "View product"
   },
   "home": {
-    "heroTitle": "Steel wire and mesh, from our Douma plant to your site",
-    "heroBody": "Six lines of wire, mesh and bar. Pick what you need, send the list, get a quote back.",
-    "trustLine": "Fifty years in the Syrian steel market, and our plant in Douma, Damascus countryside.",
     "familiesTitle": "Three fields we work in",
-    "catalogTitle": "The range",
-    "catalogBody": "Every line is drawn to the diameter and height the job calls for.",
     "factoryTitle": "The plant",
     "factoryBody": "We draw, galvanize and form wire at our plant in Douma, on the Harasta autostrad. Large orders are run to the customer's own specification.",
     "ctaTitle": "Request a quote",
@@ -50,12 +43,7 @@
     "step3Title": "Send",
     "step3Body": "Leave a phone number and we call back with the price.",
     "productsTitle": "From one material, many possibilities",
-    "productsBody": "Everything we make starts as a single wire. Pick a line and watch it form.",
-    "storyTitle": "Fifty years of metal",
-    "capabilitiesTitle": "Where it goes",
-    "capabilitiesBody": "One line branching into four fields of work.",
-    "closingTitle": "Start your request",
-    "closingBody": "Collect what you need and send it in one go. We call back with the price.",
+    "productsBody": "Everything we make starts as a single wire. Pick a line to see what it becomes.",
     "heroWordmarkA": "FAWAL",
     "heroWordmarkB": "TRADING",
     "heroYears": "50+ Years of Metal Experience",
@@ -90,7 +78,6 @@
     "searchLabel": "Search the range",
     "searchPlaceholder": "Product name or use",
     "filterLabel": "Filter by line",
-    "familyFilterLabel": "Filter by field",
     "allCategories": "Show all",
     "emptyTitle": "Nothing matched",
     "emptyBody": "Try another word, or clear the filters.",
@@ -103,12 +90,17 @@
   "product": {
     "specTitle": "What we need to price your order",
     "specBody": "This line is made to order. Tell us these details in the order notes and we will send the price.",
-    "unitsTitle": "Ordered by",
     "relatedTitle": "Same line",
-    "notFound": "Product not found",
-    "notFoundBody": "The link may be out of date. Browse the available range.",
     "variantsTitle": "Types",
-    "applicationsTitle": "Where it is used"
+    "applicationsTitle": "Where it is used",
+    "gallery": {
+      "label": "Product images",
+      "previous": "Previous image",
+      "next": "Next image",
+      "viewImage": "View image",
+      "position": "{current} of {total}",
+      "illustration": "Generated illustration. Confirm the finish and specifications when ordering."
+    }
   },
   "specFields": {
     "wireDiameter": "Wire diameter",
@@ -122,12 +114,9 @@
     "spoolCount": "Spool weight"
   },
   "units": {
-    "ton": "Ton",
     "kg": "kg",
-    "roll": "Roll",
     "meter": "Linear meter",
-    "sqmeter": "Square meter",
-    "piece": "Piece"
+    "package": "Package"
   },
   "inquiry": {
     "title": "Your inquiry",
@@ -158,8 +147,6 @@
     "errorRequired": "This field is required",
     "errorPhone": "Enter a valid phone number",
     "errorEmail": "Enter a valid email address",
-    "errorEmptyCart": "Add at least one product",
-    "errorTooLong": "This text is too long",
     "errorRateLimited": "You have sent several requests in a short time. Wait a minute and try again.",
     "errorNetworkTitle": "The request could not be sent",
     "errorNetworkBody": "The connection to our message server failed. Call us directly and your request will not be lost.",

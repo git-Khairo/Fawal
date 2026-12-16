@@ -286,21 +286,24 @@
    characters and destroy its shaping.
    ========================================================================== */
 
+/* The clip only ever moves sideways. Top and bottom sit well outside the line
+   box: the wordmark is set at 0.94 leading, and Arabic dots, the ف ascender
+   and the ج bowl reach past it, so a clip at 0 cut them off. */
 @keyframes hero-wipe-ltr {
   from {
-    clip-path: inset(0 100% 0 0);
+    clip-path: inset(-0.4em 100% -0.5em 0);
   }
   to {
-    clip-path: inset(0 -0.2em 0 0);
+    clip-path: inset(-0.4em -0.2em -0.5em 0);
   }
 }
 
 @keyframes hero-wipe-rtl {
   from {
-    clip-path: inset(0 0 0 100%);
+    clip-path: inset(-0.4em 0 -0.5em 100%);
   }
   to {
-    clip-path: inset(0 0 0 -0.2em);
+    clip-path: inset(-0.4em 0 -0.5em -0.2em);
   }
 }
 
@@ -329,11 +332,11 @@
      sequence. Clipping by default would leave the company name permanently
      invisible on any load where the bundle fails or is blocked. */
   [data-hero-armed="true"] .hero-reveal {
-    clip-path: inset(0 100% 0 0);
+    clip-path: inset(-0.4em 100% -0.5em 0);
   }
 
   [dir="rtl"] [data-hero-armed="true"] .hero-reveal {
-    clip-path: inset(0 0 0 100%);
+    clip-path: inset(-0.4em 0 -0.5em 100%);
   }
 
   .hero-reveal[data-shown="true"] {
@@ -382,5 +385,56 @@
 
   .nav-quiet {
     animation: none;
+  }
+}
+
+/* ==========================================================================
+   Product gallery
+
+   Native scroll-snap does the sliding, so touch swiping needs no script. The
+   scrollbar is hidden because the arrows, thumbnails and counter already show
+   position.
+   ========================================================================== */
+
+@layer components {
+  .gallery-viewport {
+    scrollbar-width: none;
+  }
+
+  .gallery-viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* 44px square: the minimum comfortable touch target. */
+  .gallery-control {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-tile);
+    color: var(--color-ink);
+    transition: border-color 200ms var(--ease-metal);
+  }
+
+  .gallery-control:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+
+  .gallery-control:focus-visible {
+    outline: 2px solid var(--color-patina);
+    outline-offset: 3px;
+  }
+
+  .gallery-control:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .gallery-control:hover:not(:disabled) {
+      border-color: var(--color-patina);
+    }
   }
 }

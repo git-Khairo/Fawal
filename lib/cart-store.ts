@@ -18,6 +18,11 @@ type InquiryState = {
   setUnit: (slug: string, unit: UnitId) => void;
   remove: (slug: string) => void;
   clear: () => void;
+  /**
+   * Brings a saved list in line with the current catalogue: drops products that
+   * no longer exist and moves a line off a unit the product no longer sells in.
+   */
+  reconcile: (allowedUnits: Record<string, readonly UnitId[]>) => void;
 };
 
 export const MAX_QUANTITY = 999_999;
@@ -72,6 +77,23 @@ export const useInquiry = create<InquiryState>()(
       remove: (slug) => set((state) => ({ lines: state.lines.filter((l) => l.slug !== slug) })),
 
       clear: () => set({ lines: [] }),
+
+      reconcile: (allowedUnits) =>
+        set((state) => {
+          let changed = false;
+          const lines = state.lines.flatMap((line) => {
+            const units = allowedUnits[line.slug];
+            if (!units) {
+              changed = true;
+              return [];
+            }
+            if (units.includes(line.unit)) return [line];
+            changed = true;
+            return [{ ...line, unit: units[0] }];
+          });
+          // Returning nothing new avoids a pointless write to localStorage.
+          return changed ? { lines } : {};
+        }),
     }),
     {
       name: "fawal-inquiry",

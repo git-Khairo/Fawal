@@ -35,6 +35,8 @@ export function drawStrand(
   light: Light,
   palette: MetalPalette,
   chunk = 8,
+  /** Multiplies every pass, so a caller can fade a strand in or soften it. */
+  opacity = 1,
 ) {
   const n = pts.length;
   if (n < 2) return;
@@ -48,7 +50,7 @@ export function drawStrand(
   for (let i = 1; i < n; i++) ctx.lineTo(pts[i].x, pts[i].y);
   ctx.strokeStyle = palette.core;
   ctx.lineWidth = baseWidth * 2.1;
-  ctx.globalAlpha = 0.55;
+  ctx.globalAlpha = 0.55 * opacity;
   ctx.stroke();
 
   // Passes 2 and 3, chunked so body brightness and specular can vary.
@@ -84,7 +86,7 @@ export function drawStrand(
     ctx.strokeStyle = palette.body;
     ctx.lineWidth = width;
     // Depth fades the body, so far strands sit back instead of crowding forward.
-    ctx.globalAlpha = 0.35 + k * 0.5;
+    ctx.globalAlpha = (0.35 + k * 0.5) * opacity;
     ctx.stroke();
 
     const specStrength = Math.pow(facing, 2.2) * (0.28 + k * 0.55);
@@ -97,7 +99,7 @@ export function drawStrand(
       }
       ctx.strokeStyle = palette.spec;
       ctx.lineWidth = Math.max(0.5, width * 0.34);
-      ctx.globalAlpha = Math.min(0.9, specStrength);
+      ctx.globalAlpha = Math.min(0.9, specStrength) * opacity;
       ctx.stroke();
     }
   }

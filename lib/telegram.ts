@@ -1,7 +1,5 @@
 import "server-only";
 
-export { escapeHtml } from "./escape-html";
-
 const API_BASE = "https://api.telegram.org";
 
 export type TelegramResult =

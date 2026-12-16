@@ -3,16 +3,28 @@
  * can never drift from the products that actually exist.
  *   npm run manifest
  */
-import { writeFileSync } from "node:fs";
-import { families, categories, products } from "../content/catalog";
+import { existsSync, writeFileSync } from "node:fs";
+import { families, products } from "../content/catalog";
 
 const rows = [
-  { file: "hero", where: "Home hero panel", ratio: "4:5 portrait (desktop), 4:3 (mobile)", note: "The strongest single image on the site. A coil or roll lit from one side, dark ground." },
   { file: "factory", where: "Home, the plant section", ratio: "16:9 landscape, at least 2000px wide", note: "Wide shot of the Douma plant floor. Type is laid over the top, so keep the upper third uncluttered." },
   ...families.map((f) => ({ file: f.image, where: `Home, ${f.name.en} tile`, ratio: "16:9 landscape", note: `Something that reads as ${f.name.en.toLowerCase()} at a glance.` })),
-  ...categories.map((c) => ({ file: c.image, where: `Home catalogue index, ${c.name.en}`, ratio: "4:5 portrait", note: `${c.name.en}, shot close.` })),
-  ...products.map((p) => ({ file: p.image, where: `Product page and grid, ${p.name.en}`, ratio: "4:3 landscape", note: p.name.ar })),
+  ...products.flatMap((p) =>
+    p.gallery.map((slide, i) => ({
+      file: slide.asset,
+      where: i === 0
+        ? `Product page and grid, ${p.name.en} (cover)`
+        : `Product page gallery, ${p.name.en}, slide ${i + 1}`,
+      ratio: "4:3 landscape",
+      note: slide.alt.en + (slide.generated ? " (AI illustration)" : ""),
+    })),
+  ),
 ];
+
+const EXTENSIONS = ["webp", "avif", "jpg", "jpeg", "png"];
+const supplied = (file: string) =>
+  EXTENSIONS.some((ext) => existsSync(new URL(`../public/products/${file}.${ext}`, import.meta.url)));
+const missing = rows.filter((r) => !supplied(r.file));
 
 const body = `# Product photography
 
@@ -30,14 +42,25 @@ page. Shoot at least 1600px on the long edge.
 
 Anything not supplied keeps showing a brushed metal plate, which is a deliberate
 blank rather than a broken image, so the site can ship before the photography is
-finished.
+finished. A missing gallery slide (anything after a product's cover) is simply
+left out of that product's gallery until its file arrives.
 
-| File name | Where it appears | Aspect ratio | Notes |
-| --- | --- | --- | --- |
-${rows.map((r) => `| \`${r.file}\` | ${r.where} | ${r.ratio} | ${r.note} |`).join("\n")}
+Files ending in \`-cutout\` are generated from the photograph of the same name
+by \`npm run cutouts\` (background removed, for the home page product lines).
+Do not edit them; replace the original photograph and re-run that command.
 
-Total: ${rows.length} images.
+Gallery slides are listed in \`content/product-gallery.ts\`. Slides marked as AI
+illustrations show a note on the product page asking the buyer to confirm the
+finish and specifications; replace them with real photographs when possible and
+set \`generated\` to \`false\`.
+
+| File name | Supplied | Where it appears | Aspect ratio | Notes |
+| --- | --- | --- | --- | --- |
+${rows.map((r) => `| \`${r.file}\` | ${supplied(r.file) ? "yes" : "**no**"} | ${r.where} | ${r.ratio} | ${r.note} |`).join("\n")}
+
+Total: ${rows.length} images, ${missing.length} still missing.
 `;
 
 writeFileSync(new URL("../public/products/README.md", import.meta.url), body);
-console.log(`Wrote manifest with ${rows.length} entries.`);
+console.log(`Wrote manifest with ${rows.length} entries, ${missing.length} missing.`);
+for (const r of missing) console.log(`  missing: ${r.file}`);

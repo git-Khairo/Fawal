@@ -40,7 +40,9 @@ export function HeroContent({
 }) {
   return (
     <div data-hero-armed={armed} className={cn("relative z-10", className)}>
-      <h1 className="font-display font-semibold leading-[0.94] tracking-tight text-ink">
+      {/* Tight tracking suits the Latin capitals; on Arabic, letter-spacing pulls
+          the joins of a cursive script apart, so it is reset there. */}
+      <h1 className="font-display font-semibold leading-[0.94] tracking-tight text-ink rtl:tracking-normal">
         <span
           className="hero-reveal inline-block whitespace-nowrap text-[clamp(2.75rem,13vw,7.5rem)]"
           data-shown={phase >= 1}

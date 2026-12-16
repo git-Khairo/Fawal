@@ -5,6 +5,8 @@ import { LOCALES, isLocale, dirFor, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionary";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
+import { InquirySync } from "@/components/inquiry/inquiry-sync";
+import { products } from "@/content/catalog";
 import "../globals.css";
 
 export function generateStaticParams() {
@@ -70,6 +72,7 @@ export default async function LocaleLayout({
         <SiteHeader locale={typed} nav={t.nav} siteName={t.meta.siteName} />
         <main id="main">{children}</main>
         <SiteFooter locale={typed} t={t} />
+        <InquirySync units={Object.fromEntries(products.map((p) => [p.slug, p.units]))} />
 
         <div className="grain" aria-hidden="true" />
       </body>

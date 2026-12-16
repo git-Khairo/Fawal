@@ -15,12 +15,16 @@ export type HeroParams = {
   verticals: number;
   /** How far along its length each strand has been drawn, 0 to 1. */
   reveal: number;
-  /** Tension applied across the run. */
+  /** Tension applied across the run. Back to zero once the fence is taut. */
   bend: number;
-  /** How far the mesh tiles outward once the camera pulls back. */
+  /** 0 while the wire is still material, 1 once it is a fence: straight, no slack. */
+  taut: number;
+  /** How many panels have tiled outward either side of the first. */
   panels: number;
-  /** Posts appear with the structure, not before it. */
+  /** Posts and top rail appear with the structure, not before it. */
   posts: number;
+  /** Barbed wire along the top, the last thing to arrive. */
+  barbed: number;
   camDist: number;
   camZoom: number;
   camRotY: number;
@@ -52,11 +56,18 @@ export function heroParamsAt(time: number): HeroParams {
 
   return {
     reveal: draw,
-    bend: lerp(0, 1, bend) * (1 - pull * 0.55),
+    // The sag is part of the story (wire under tension) but a fence is taut,
+    // so it is pulled fully out by the time the camera has stepped back. A
+    // net left sagging between two posts is what made this read as a goal.
+    bend: lerp(0, 1, bend) * (1 - pull),
+    taut: pull,
     wires: lerp(1, 9, multiply),
     verticals: lerp(0, 11, weave),
-    panels: easeOutPower3(seg(t, 3.6, 5.0)) * 2,
+    // Four panels either side, so the run leaves the frame at both edges and
+    // reads as a fence line rather than one framed panel.
+    panels: easeOutPower3(seg(t, 3.6, 5.0)) * 4,
     posts: easeOutPower3(seg(t, 3.9, 5.1)),
+    barbed: easeOutPower3(seg(t, 4.3, 5.4)),
 
     // Starts close enough that the material is abstract, ends far enough that
     // it is plainly a structure.

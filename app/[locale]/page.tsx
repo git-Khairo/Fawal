@@ -1,11 +1,11 @@
 import { notFound } from "next/navigation";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionary";
-import { categories } from "@/content/catalog";
+import { categories, productsInCategory } from "@/content/catalog";
+import { resolveProductImage } from "@/lib/product-images";
 import { CinematicHero } from "@/components/wire/hero/CinematicHero";
-import { TrustLine } from "@/components/home/trust-line";
 import { Families } from "@/components/home/families";
-import { ProductsSection, type ProductCopy } from "@/components/wire/sections/products-section";
+import { ProductLines, type ProductLine } from "@/components/home/product-lines";
 import { Factory } from "@/components/home/factory";
 import { QuoteBand } from "@/components/home/quote-band";
 
@@ -14,11 +14,20 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   if (!isLocale(locale)) notFound();
   const t = await getDictionary(locale);
 
-  // The six wire states are keyed by catalogue category slug, so the morph
-  // scene and the catalogue can never drift apart.
-  const productCopy: ProductCopy = Object.fromEntries(
-    categories.map((c) => [c.slug, { name: c.name[locale], blurb: c.blurb[locale], slug: c.slug }]),
-  );
+  // One entry per catalogue category, in catalogue order, pictured by the
+  // cover photograph of the first product in it, background removed
+  // (`npm run cutouts`). Until a cutout exists the plain photograph is used.
+  const productLines: ProductLine[] = categories.map((c) => {
+    const lead = productsInCategory(c.slug)[0];
+    const cutout = lead ? resolveProductImage(`${lead.image}-cutout`) : null;
+    return {
+      slug: c.slug,
+      name: c.name[locale],
+      blurb: c.blurb[locale],
+      image: cutout ?? (lead ? resolveProductImage(lead.image) : null),
+      cutout: Boolean(cutout),
+    };
+  });
 
   return (
     <>
@@ -34,15 +43,15 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         primaryHref={`/${locale}/inquiry`}
         secondaryHref={`/${locale}/products`}
       />
-      <TrustLine t={t} />
       <Families locale={locale} t={t} />
-      <ProductsSection
-        copy={productCopy}
+      <ProductLines
+        lines={productLines}
         locale={locale}
         title={t.home.productsTitle}
         body={t.home.productsBody}
         ctaLabel={t.common.viewProduct2}
         selectorLabel={t.products.filterLabel}
+        pendingLabel={t.common.imagePending}
       />
       <Factory t={t} />
       <QuoteBand locale={locale} t={t} />
